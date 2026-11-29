@@ -4,10 +4,10 @@
 # RENDERED FILE — do not edit in the tap. Source template:
 # Isonapse/isonapse scripts/brew/isonapse-alpha.rb.tmpl, rendered by the
 # `brew` job in .github/workflows/release.yml on every alpha release.
-# Placeholders: alpha-2fd33b4ad723b81b0eaf9f03e290a0ef485bb6fa 0.4.0-beta alpha
-# 2fd33b4 2fd33b4ad723b81b0eaf9f03e290a0ef485bb6fa
-# 4792f79cc50f81a0b2dab844dc7cd3168a2929b1c317fb0d1004b3f2423ef3bf
-# 2388b3da96efae3d3c59dc9f9e853e5c9b4adab79d0c017b7a64ff35b12dd849
+# Placeholders: alpha-02c69cc8b68ac1f25230ee4b73bd0cab62643a86 0.4.0-beta alpha
+# 02c69cc 02c69cc8b68ac1f25230ee4b73bd0cab62643a86
+# b6a26d925d99e0dd99dd56bb57cdc79c677b68b803ddbd6eaef7ed1d00018c22
+# 1b67b82067dbb0b48997ea0fe9b0bce75365ed6bd3bf5b970ede05478e5fb660
 
 require "download_strategy"
 
@@ -81,22 +81,22 @@ end
 # so only one can be linked at a time. Formulae deliberately do not declare
 # `conflicts_with`, which would load an unrequested sibling from an otherwise
 # untrusted tap.
-# Verified source commit: 2fd33b4ad723b81b0eaf9f03e290a0ef485bb6fa
+# Verified source commit: 02c69cc8b68ac1f25230ee4b73bd0cab62643a86
 class IsonapseAlpha < Formula
   desc "Policy-first AI governance for Claude Code and beyond (alpha channel)"
   homepage "https://developer.isonapse.com"
-  version "0.4.0-beta+release.2fd33b4"
-  revision 7721
-  version_scheme 7721
+  version "0.4.0-beta+release.02c69cc"
+  revision 7745
+  version_scheme 7745
 
   on_macos do
     # The stated macOS minimum (scripts/release/macos_minimum.py): Homebrew
     # refuses an older Mac instead of installing an unsupported build.
     depends_on macos: :sonoma
     on_arm do
-      url "https://github.com/Isonapse/isonapse-releases/releases/download/alpha-2fd33b4ad723b81b0eaf9f03e290a0ef485bb6fa/isonapse-candidate-2fd33b4ad723b81b0eaf9f03e290a0ef485bb6fa-aarch64-apple-darwin.tar.gz",
+      url "https://github.com/Isonapse/isonapse-releases/releases/download/alpha-02c69cc8b68ac1f25230ee4b73bd0cab62643a86/isonapse-candidate-02c69cc8b68ac1f25230ee4b73bd0cab62643a86-aarch64-apple-darwin.tar.gz",
           using: GitHubPrivateReleaseDownloadStrategy
-      sha256 "4792f79cc50f81a0b2dab844dc7cd3168a2929b1c317fb0d1004b3f2423ef3bf"
+      sha256 "b6a26d925d99e0dd99dd56bb57cdc79c677b68b803ddbd6eaef7ed1d00018c22"
     end
     # Intel macOS is unsupported in Wave 1. The release build matrix ships
     # aarch64-apple-darwin and x86_64-unknown-linux-gnu only.
@@ -104,9 +104,9 @@ class IsonapseAlpha < Formula
 
   on_linux do
     on_intel do
-      url "https://github.com/Isonapse/isonapse-releases/releases/download/alpha-2fd33b4ad723b81b0eaf9f03e290a0ef485bb6fa/isonapse-candidate-2fd33b4ad723b81b0eaf9f03e290a0ef485bb6fa-x86_64-unknown-linux-gnu.tar.gz",
+      url "https://github.com/Isonapse/isonapse-releases/releases/download/alpha-02c69cc8b68ac1f25230ee4b73bd0cab62643a86/isonapse-candidate-02c69cc8b68ac1f25230ee4b73bd0cab62643a86-x86_64-unknown-linux-gnu.tar.gz",
           using: GitHubPrivateReleaseDownloadStrategy
-      sha256 "2388b3da96efae3d3c59dc9f9e853e5c9b4adab79d0c017b7a64ff35b12dd849"
+      sha256 "1b67b82067dbb0b48997ea0fe9b0bce75365ed6bd3bf5b970ede05478e5fb660"
     end
   end
 
@@ -120,16 +120,16 @@ class IsonapseAlpha < Formula
     # THIRD_PARTY_DEPENDENCIES.md = native build-group attributions, including build-time crates.
     # Preserve original signed bytes; context is routing, never signing authority.
     if OS.mac?
-      identity_hex = "7b0a20202261726368697665223a202269736f6e617073652d63616e6469646174652d3266643333" \
-                     "62346164373233623831623065616639663033653239306130656634383562623666612d61617263" \
+      identity_hex = "7b0a20202261726368697665223a202269736f6e617073652d63616e6469646174652d3032633639" \
+                     "63633862363861633166323532333065653462373362643063616236323634336138362d61617263" \
                      "6836342d6170706c652d64617277696e2e7461722e677a222c0a202022617263686976655f736861" \
-                     "323536223a2022343739326637396363353066383161306232646162383434646337636433313638" \
-                     "61323932396231633331376662306431303034623366323432336566336266222c0a202022626173" \
+                     "323536223a2022623661323664393235643939653064643939646435366262353763646337396336" \
+                     "37376236386238303364646264366561656637656431643030303138633232222c0a202022626173" \
                      "655f76657273696f6e223a2022302e342e302d62657461222c0a202022666f726d6174223a202269" \
                      "736f6e617073652d6275696c642d6964656e74697479222c0a202022666f726d61745f7665727369" \
                      "6f6e223a20332c0a20202270726f64756374223a2022686f6f6b222c0a202022736f757263655f63" \
-                     "6f6d6d6974223a202232666433336234616437323362383162306561663966303365323930613065" \
-                     "663438356262366661222c0a202022746172676574223a2022616172636836342d6170706c652d64" \
+                     "6f6d6d6974223a202230326336396363386236386163316632353233306565346237336264306361" \
+                     "623632363433613836222c0a202022746172676574223a2022616172636836342d6170706c652d64" \
                      "617277696e220a7d0a"
       signature_hex = "69736f6e617073652d72656c656173652d7369676e61747572652d76310a7373682d656432353531" \
                       "39204141414143334e7a6143316c5a4449314e544535414141414948635445397474344766624977" \
@@ -146,22 +146,22 @@ class IsonapseAlpha < Formula
                       "4151414141444d414141414c63334e6f4c57566b4d6a55314d546b414141416764784d5432323367" \
                       "5a39736a425377504257337854667478577a4679394f37560a6d4b534b312b68365a626b41414141" \
                       "5161584e76626d467763325574636d56735a57467a5a5141414141414141414147633268684e5445" \
-                      "7941414141557741414141747a633267745a5751790a4e5455784f51414141454248422f636c6651" \
-                      "7737743438566557536651667a714f5042445a566f525535596446594a7549633264515a4b48726e" \
-                      "5463437074584a586a457135424f755a42750a454d4e576b51554341706a6a6c47376e4e3067470a" \
+                      "7941414141557741414141747a633267745a5751790a4e5455784f51414141454355334254685434" \
+                      "2b392b526a752b5536304d70384264797663513544356a5043694a417368637a456a4e5063747173" \
+                      "446a446d67546e566159384237503979614b0a47574a686e6e545967336638687271703845674a0a" \
                       "2d2d2d2d2d454e4420535348205349474e41545552452d2d2d2d2d0a"
-      identity_sha256 = "31d18a1d801c6d726183e1c8d3099cee6e41959304cff19988df52873046451f"
+      identity_sha256 = "bb2a18e7afdcf0a8a055b354790aa56e30fa9eb0d48a65787a523311fc1ab370"
     else
-      identity_hex = "7b0a20202261726368697665223a202269736f6e617073652d63616e6469646174652d3266643333" \
-                     "62346164373233623831623065616639663033653239306130656634383562623666612d7838365f" \
+      identity_hex = "7b0a20202261726368697665223a202269736f6e617073652d63616e6469646174652d3032633639" \
+                     "63633862363861633166323532333065653462373362643063616236323634336138362d7838365f" \
                      "36342d756e6b6e6f776e2d6c696e75782d676e752e7461722e677a222c0a20202261726368697665" \
-                     "5f736861323536223a20223233383862336461393665666165336433633539646339663965383533" \
-                     "6535633962346164616237396430633031376237613634666633356231326464383439222c0a2020" \
+                     "5f736861323536223a20223162363762383230363764626230623438393937656130666539623062" \
+                     "6365373533363565643662643362663562393730656465303534373865356662363630222c0a2020" \
                      "22626173655f76657273696f6e223a2022302e342e302d62657461222c0a202022666f726d617422" \
                      "3a202269736f6e617073652d6275696c642d6964656e74697479222c0a202022666f726d61745f76" \
                      "657273696f6e223a20332c0a20202270726f64756374223a2022686f6f6b222c0a202022736f7572" \
-                     "63655f636f6d6d6974223a2022326664333362346164373233623831623065616639663033653239" \
-                     "30613065663438356262366661222c0a202022746172676574223a20227838365f36342d756e6b6e" \
+                     "63655f636f6d6d6974223a2022303263363963633862363861633166323532333065653462373362" \
+                     "64306361623632363433613836222c0a202022746172676574223a20227838365f36342d756e6b6e" \
                      "6f776e2d6c696e75782d676e75220a7d0a"
       signature_hex = "69736f6e617073652d72656c656173652d7369676e61747572652d76310a7373682d656432353531" \
                       "39204141414143334e7a6143316c5a4449314e544535414141414948635445397474344766624977" \
@@ -178,11 +178,11 @@ class IsonapseAlpha < Formula
                       "4151414141444d414141414c63334e6f4c57566b4d6a55314d546b414141416764784d5432323367" \
                       "5a39736a425377504257337854667478577a4679394f37560a6d4b534b312b68365a626b41414141" \
                       "5161584e76626d467763325574636d56735a57467a5a5141414141414141414147633268684e5445" \
-                      "7941414141557741414141747a633267745a5751790a4e5455784f51414141454233674d486c336b" \
-                      "68466e2f4366657a33636d61366e52736c46692b5a5875704f583330354a6d514f6c347a6d473034" \
-                      "414c674f384a596b3636575a3174353632440a5862456153477337332b4463616c6935355077450a" \
+                      "7941414141557741414141747a633267745a5751790a4e5455784f514141414541615932306d7464" \
+                      "5a66336a79784f6a3442385a7868694f544d6e38324e674766624f67563756493746584c6776576f" \
+                      "595775672b685a2b507774794d6d516e35780a327055534c414b53716f5576586e715872516b470a" \
                       "2d2d2d2d2d454e4420535348205349474e41545552452d2d2d2d2d0a"
-      identity_sha256 = "fd7311d5f277efe4a90592565aac9ff5d58071fcbf5da3e49a56c7d6cf5200ac"
+      identity_sha256 = "1f8e8432205e01331740de9ba758761bf23c02358683141f2dc425fe4b5e07cf"
     end
     (bin/"build-identity.json").write [identity_hex].pack("H*")
     (bin/"build-identity.json.sig").write [signature_hex].pack("H*")
@@ -190,7 +190,7 @@ class IsonapseAlpha < Formula
     (bin/"install-context.json").write "{\"build_identity_sha256\":\"#{identity_sha256}\"," \
                                        "\"channel\":\"alpha\",\"format\":\"isonapse-install-context\"," \
                                        "\"format_version\":1," \
-                                       "\"source_commit\":\"2fd33b4ad723b81b0eaf9f03e290a0ef485bb6fa\"}\n"
+                                       "\"source_commit\":\"02c69cc8b68ac1f25230ee4b73bd0cab62643a86\"}\n"
     prefix.install "LICENSE.md"
     prefix.install "THIRD_PARTY_NOTICES.md"
     prefix.install "THIRD_PARTY_DEPENDENCIES.md"
@@ -286,9 +286,9 @@ class IsonapseAlpha < Formula
 
   test do
     # isonapse-first-run:caveats:end
-    assert_match "0.4.0-beta+release.2fd33b4", shell_output("#{bin}/isonapse --version")
+    assert_match "0.4.0-beta+release.02c69cc", shell_output("#{bin}/isonapse --version")
     assert_predicate bin/"isonapse-hook", :executable?
-    assert_match "0.4.0-beta+release.2fd33b4", shell_output("#{bin}/isonapse-hook --version")
+    assert_match "0.4.0-beta+release.02c69cc", shell_output("#{bin}/isonapse-hook --version")
     assert_predicate bin/"isonapse-controlplane", :executable?
     assert_predicate bin/"isonapse-update", :executable?
     assert_predicate bin/"isonapse-integrity.dsse.json", :file?
